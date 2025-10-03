@@ -2,9 +2,11 @@ name: Test Runner
 on: workflow_dispatch
 
 jobs:
-  test:
-    runs-on: [self-hosted, docker-desktop, dev]
+  build:
+    runs-on: [self-hosted, ubuntu-20.04, docker]
     steps:
-      - run: echo "🎉 Funcionando en runner local!"
-      - run: uname -a
-      - run: env | sort
+      - uses: actions/checkout@v5
+      - name: Build with Docker
+        run: |
+          docker -v
+          uname -a
