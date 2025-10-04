@@ -3,7 +3,7 @@ on: workflow_dispatch
 
 jobs:
   build:
-    runs-on: [self-hosted, ubuntu-20.04, docker]
+    runs-on: [self-hosted]
     steps:
       - uses: actions/checkout@v5
       - name: Build with Docker
